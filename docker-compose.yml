@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: pastef-app-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pastef_elus_dev_db
+      POSTGRES_USER: pastef_elus_dev
+      POSTGRES_PASSWORD: PastefElus2026
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pastef_elus_dev -d pastef_elus_dev_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
